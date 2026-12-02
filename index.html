@@ -214,10 +214,10 @@ var P = [
  {n:"Restobar Theme",u:"dpsample.com/wp_themes/restobar/",d:"Restaurant theme with food menu, reservations, pizza and kebab layouts.",c:["Restaurant & Food"],t:["WordPress"],demo:1},
  {n:"Restimo Theme",u:"dpsample.com/wp_themes/restimo/",d:"Food delivery theme with ice cream, juice and delivery variants.",c:["Restaurant & Food"],t:["WordPress"],demo:1},
  {n:"Coffee Shop Theme",u:"dpsample.com/wp_themes/coffee/",d:"Coffee shop theme with menu showcase, fully mobile responsive.",c:["Restaurant & Food"],t:["WordPress","Responsive"],demo:1},
- {n:"Salut Catering",u:"salutcatering.de",d:"Live WooCommerce catering site in German with cart, event booking and GDPR compliance.",c:["Restaurant & Food","WooCommerce & E-commerce"],t:["WooCommerce","German","GDPR"]},
+ {n:"Salut Catering",u:"salutcatering.de",d:"Live WooCommerce catering site in German with cart, event booking and GDPR compliance.",c:["Restaurant & Food","WooCommerce & E-commerce"],t:["WooCommerce","German","GDPR"],noimg:1},
  // WooCommerce & E-commerce
  {n:"Art Is Great",u:"artisgreat.de",d:"Art marketplace with categories, artist profiles, euro pricing and multilingual setup.",c:["WooCommerce & E-commerce"],t:["WooCommerce","German","Multilingual"]},
- {n:"US Armor",u:"www.usarmor.com",d:"Tactical store with a large product catalog, B2B features and product filtering.",c:["WooCommerce & E-commerce"],t:["WooCommerce","B2B","USA"]},
+ {n:"US Armor",u:"www.usarmor.com",d:"Tactical store with a large product catalog, B2B features and product filtering.",c:["WooCommerce & E-commerce"],t:["WooCommerce","B2B","USA"],noimg:1},
  {n:"Your Computer Smith",u:"www.yourcomputersmith.com.au",d:"Tech store with categories, customer login, cart and blog.",c:["WooCommerce & E-commerce"],t:["WooCommerce","Australia"]},
  {n:"Pro120L",u:"pro120l.com",d:"B2B industrial site on the Kadence theme with quote form, video hero and parts catalog.",c:["WooCommerce & E-commerce"],t:["WooCommerce","B2B","Kadence"]},
  {n:"Surmer Label",u:"surmerlabel.com",d:"Fashion e-commerce with product collections, mobile-first layout and Facebook pixel.",c:["WooCommerce & E-commerce"],t:["Fashion","Mobile-first"]},
@@ -297,6 +297,14 @@ var ORDER = ["WooCommerce & E-commerce","Health & Wellness","Corporate, IT & Saa
 var $ = function(id){return document.getElementById(id)};
 var active = "All", query = "";
 
+function tl(i){
+  if(i.naturalWidth===400&&i.naturalHeight===300){
+    i.style.visibility="hidden";
+    var t=(+i.getAttribute("data-t")||0)+1; i.setAttribute("data-t",t);
+    if(t<=12){var b=i.getAttribute("data-b")||i.src.split("&r=")[0]; i.setAttribute("data-b",b); setTimeout(function(){i.src=b+"&r="+t;},5000);}
+    else i.remove();
+  } else i.style.visibility="visible";
+}
 function href(u){return /^https?:/.test(u) ? u : "https://" + u}
 function dom(u){return u.replace(/^https?:\/\//,"").replace(/\/$/,"")}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -327,7 +335,7 @@ function render(){
     if(p.demo) tags = '<span class="tag demo">Demo / template</span>' + tags;
     out += '<article class="card"><a class="thumb" href="'+esc(h)+'" target="_blank" rel="noopener" aria-label="Open '+esc(p.n)+'">'
         + '<div class="fb">'+esc(p.n.charAt(0))+'</div>'
-        + '<img loading="lazy" alt="Screenshot of '+esc(p.n)+'" src="https://s0.wp.com/mshots/v1/'+encodeURIComponent(h)+'?w=640&h=400" onerror="this.remove()"></a>'
+        + (p.noimg ? '' : '<img loading="lazy" alt="Screenshot of '+esc(p.n)+'" src="https://s0.wp.com/mshots/v1/'+encodeURIComponent(h)+'?w=640&h=400" onload="tl(this)" onerror="this.remove()">') + '</a>'
         + '<div class="body"><h3>'+esc(p.n)+'</h3><div class="dom">'+esc(dom(p.u))+'</div><p>'+esc(p.d)+'</p><div class="tags">'+tags+'</div>'
         + '<a class="visit" href="'+esc(h)+'" target="_blank" rel="noopener">Visit site &rarr;</a></div></article>';
   });
