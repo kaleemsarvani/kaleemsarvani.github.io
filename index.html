@@ -8,7 +8,7 @@
 <meta property="og:title" content="Kaleem Sarvani — Web Designer &amp; WordPress Developer">
 <meta property="og:description" content="Web designer and WordPress developer with 8 years of experience building fast, SEO-friendly business websites, WooCommerce stores and custom themes.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -111,10 +111,30 @@
     </div>
     <div class="skills" id="skills">
       <h3>My Skills</h3>
-      <div class="bar"><div class="bar-label"><span>WordPress / Elementor</span></div><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div></div>
-      <div class="bar"><div class="bar-label"><span>Web Design (UI/UX)</span></div><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></div>
-      <div class="bar"><div class="bar-label"><span>SEO &amp; Optimization</span></div><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div></div>
-      <div class="bar"><div class="bar-label"><span>Speed &amp; Performance</span></div><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></div>
+      <ul class="skill-list">
+        <li>WordPress</li><li>Elementor Pro</li><li>WooCommerce</li><li>Shopify</li><li>Divi</li><li>WPBakery</li>
+        <li>Theme development</li><li>Theme customization</li><li>Custom plugins</li><li>Figma to WordPress</li>
+        <li>Speed optimization</li><li>Website security</li><li>Backups &amp; migration</li><li>On-page SEO</li><li>Responsive design</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="spotlights" aria-labelledby="spot-title">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">Case studies</p><h2 id="spot-title">Project Spotlights</h2></div><a class="link-arrow" href="portfolio.html">See all projects <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <div class="cards-3" id="spotlightGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="experience" aria-labelledby="exp-title">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">Background</p><h2 id="exp-title">Experience &amp; Education</h2></div></div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-date">2019 &ndash; Present</div><div><h3>WordPress &amp; Shopify Developer</h3><p class="tl-org">Freelance</p><p>Full-stack WordPress, Elementor, Divi, WooCommerce and Shopify developer building and customizing business websites for clients worldwide.</p></div></div>
+      <div class="tl-item"><div class="tl-date">Feb 2012 &ndash; Apr 2015</div><div><h3>WordPress Developer</h3><p class="tl-org">Digital Poin8</p><p>Developed and customized WordPress websites, themes and plugins for clients.</p></div></div>
+      <div class="tl-item"><div class="tl-date">Jun 2009 &ndash; May 2011</div><div><h3>WordPress Developer</h3><p class="tl-org">Net Tech Ltd</p><p>Developed and customized WordPress websites for clients.</p></div></div>
+      <div class="tl-item"><div class="tl-date">Graduated 2016</div><div><h3>BSc</h3><p class="tl-org">UIIT &ndash; PMAS, Pakistan</p></div></div>
     </div>
   </div>
 </section>
@@ -169,7 +189,7 @@
     <p class="copy">© <span id="yr"></span> Kaleem Sarvani · Dina, Punjab, Pakistan · <a href="mailto:Kaleemsarwani@gmail.com">Kaleemsarwani@gmail.com</a></p>
   </div>
 </footer>
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 function href(u){return /^https?:/.test(u)?u:"https://"+u}
@@ -197,6 +217,20 @@ FEAT.forEach(function(name){
 });
 $("featured").innerHTML=out;
 $("statProjects").textContent=P.length;
+var SPOT=[
+ ["Polish Media","Media / IPTV","Bilingual Polish/English streaming-service site with a WooCommerce checkout."],
+ ["Guardify","SaaS","Product pages and B2B messaging, speed-optimized with Nitro."],
+ ["Kaplun Marx","Law firm","Multi-page site with practice-area pages and attorney profiles."]
+];
+var sg="";
+SPOT.forEach(function(x){
+  var p=P.filter(function(q){return q.n===x[0]})[0];if(!p)return;var h=href(p.u);
+  sg+='<article class="spot"><a class="thumb" href="'+esc(h)+'" target="_blank" rel="noopener" aria-label="Open '+esc(p.n)+'"><div class="fb">'+esc(p.n.charAt(0))+'</div>'+shot(p,h)+'</a>'
+   +'<div class="spot-body"><h3>'+esc(p.n)+'</h3><dl><dt>Industry</dt><dd>'+esc(x[1])+'</dd><dt>What I built</dt><dd>'+esc(x[2])+'</dd><dt>Tools</dt><dd>'+esc(p.t.filter(function(t){return !/^(USA)$/.test(t)}).join(", "))+'</dd></dl>'
+   +'<a class="visit" href="'+esc(h)+'" target="_blank" rel="noopener">Visit live site &rarr;</a></div></article>';
+});
+$("spotlightGrid").innerHTML=sg;
+
 </script>
 </body>
 </html>

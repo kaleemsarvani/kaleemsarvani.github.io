@@ -8,7 +8,7 @@
 <meta property="og:title" content="Portfolio — Kaleem Sarvani">
 <meta property="og:description" content="Portfolio of WordPress, WooCommerce and Shopify websites by Kaleem Sarvani, grouped by industry.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -78,7 +78,7 @@
     <p class="copy">© <span id="yr"></span> Kaleem Sarvani · Dina, Punjab, Pakistan · <a href="mailto:Kaleemsarwani@gmail.com">Kaleemsarwani@gmail.com</a></p>
   </div>
 </footer>
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 function href(u){return /^https?:/.test(u)?u:"https://"+u}
@@ -108,7 +108,7 @@ function counts(){
 
 function chips(){
   var m = counts(), h = "";
-  ["All"].concat(ORDER).forEach(function(c){
+  ["All"].concat(ORDER.filter(function(c){return m[c]>0})).forEach(function(c){
     h += '<button class="chip'+(c===active?' on':'')+'" data-c="'+esc(c)+'" role="tab" aria-selected="'+(c===active)+'">'+esc(c)+'<small>'+m[c]+'</small></button>';
   });
   $("chips").innerHTML = h;

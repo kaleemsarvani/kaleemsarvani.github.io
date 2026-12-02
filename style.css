@@ -184,3 +184,21 @@ a.platform:hover{border-color:var(--green)}
   .cta{padding:30px 24px}
   .hl{border:0;padding-right:0}
 }
+
+/* skills list, spotlights, timeline */
+.skill-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.skill-list li{background:var(--mint-2);border:1px solid #cdeedb;color:var(--ink);font-size:13.5px;font-weight:500;border-radius:999px;padding:6px 14px}
+.spot{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.spot-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.spot-body h3{font-size:20px}
+.spot dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14.5px}
+.spot dt{font-weight:700;color:var(--ink)}
+.spot dd{color:var(--text)}
+.timeline{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.tl-item{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:24px 28px;border-bottom:1px solid var(--line);background:#fff}
+.tl-item:last-child{border-bottom:0}
+.tl-date{color:var(--green-d);font-weight:700;font-size:14px}
+.tl-item h3{font-size:18px}
+.tl-org{color:var(--ink);font-weight:600;margin:2px 0 6px;font-size:15px}
+.tl-item p{font-size:15px}
+@media(max-width:640px){.tl-item{grid-template-columns:1fr;gap:6px;padding:20px}}
