@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Kaleem Ullah Khan</title>
+<meta name="description" content="Portfolio of WordPress, WooCommerce and Shopify websites by Kaleem Ullah Khan, grouped by industry.">
+<meta property="og:title" content="Portfolio — Kaleem Ullah Khan">
+<meta property="og:description" content="8 years building business websites, WooCommerce stores and custom WordPress solutions. Browse the portfolio.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Kaleem <span>Ullah Khan</span></a>
+    <ul>
+      <li><a class="l" href="index.html#services">Services</a></li>
+      <li><a class="l" href="portfolio.html">Portfolio</a></li>
+      <li><a class="l" href="index.html#skills">Skills</a></li>
+      <li><a class="l" href="index.html#process">Process</a></li>
+    </ul>
+    <a class="btn sm" href="mailto:Kaleemsarwani@gmail.com">Get in touch</a>
+  </div>
+</header>
+
+<main id="top" style="padding-top:20px">
+<section id="portfolio">
+  <div class="wrap">
+    <h1 class="t">Portfolio</h1>
+    <p class="sub">Websites and templates I've built, grouped by industry. Filter by category or search by name, country or feature.</p>
+    <div class="controls">
+      <input id="q" class="search" type="search" placeholder="Search projects (e.g. WooCommerce, German, booking, Elementor)" aria-label="Search projects">
+      <span class="count" id="count"></span>
+    </div>
+    <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
+    <div class="cards" id="cards"></div>
+    <p class="empty" id="empty">No projects match your search.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="t">Have a project?</h2>
+    <p>Send me your site link and goals and I'll reply with a plan.</p>
+    <a class="btn" href="mailto:Kaleemsarwani@gmail.com">Email Kaleemsarwani@gmail.com</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  © <span id="yr"></span> Kaleem Ullah Khan · Dina, Punjab, Pakistan · <a href="mailto:Kaleemsarwani@gmail.com">Kaleemsarwani@gmail.com</a> ·
+  <a href="https://www.linkedin.com/in/kaleemsarwani" target="_blank" rel="noopener">LinkedIn</a> ·
+  <a href="https://github.com/kaleemsarvani" target="_blank" rel="noopener">GitHub</a>
+</footer>
+
+<script src="data.js"></script>
+<script>
+var $=function(id){return document.getElementById(id)};
+var active="All", query="";
+
+function tl(i){
+  if(i.naturalWidth===400&&i.naturalHeight===300){
+    i.style.visibility="hidden";
+    var t=(+i.getAttribute("data-t")||0)+1; i.setAttribute("data-t",t);
+    if(t<=12){var b=i.getAttribute("data-b")||i.src.split("&r=")[0]; i.setAttribute("data-b",b); setTimeout(function(){i.src=b+"&r="+t;},5000);}
+    else i.remove();
+  } else i.style.visibility="visible";
+}
+function href(u){return /^https?:/.test(u) ? u : "https://" + u}
+function dom(u){return u.replace(/^https?:\/\//,"").replace(/\/$/,"")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function counts(){
+  var m = {All:P.length};
+  ORDER.forEach(function(c){m[c]=0});
+  P.forEach(function(p){p.c.forEach(function(c){m[c]=(m[c]||0)+1})});
+  return m;
+}
+
+function chips(){
+  var m = counts(), h = "";
+  ["All"].concat(ORDER).forEach(function(c){
+    h += '<button class="chip'+(c===active?' on':'')+'" data-c="'+esc(c)+'" role="tab" aria-selected="'+(c===active)+'">'+esc(c)+'<small>'+m[c]+'</small></button>';
+  });
+  $("chips").innerHTML = h;
+}
+
+function render(){
+  var q = query.trim().toLowerCase(), out = "", n = 0;
+  P.forEach(function(p){
+    if(active!=="All" && p.c.indexOf(active)<0) return;
+    var hay = (p.n+" "+p.u+" "+p.d+" "+p.t.join(" ")+" "+p.c.join(" ")).toLowerCase();
+    if(q && hay.indexOf(q)<0) return;
+    n++;
+    var h = href(p.u), tags = p.t.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("");
+    if(p.demo) tags = '<span class="tag demo">Demo / template</span>' + tags;
+    out += '<article class="card"><a class="thumb" href="'+esc(h)+'" target="_blank" rel="noopener" aria-label="Open '+esc(p.n)+'">'
+        + '<div class="fb">'+esc(p.n.charAt(0))+'</div>'
+        + (p.noimg ? '' : '<img loading="lazy" alt="Screenshot of '+esc(p.n)+'" src="https://s0.wp.com/mshots/v1/'+encodeURIComponent(h)+'?w=640&h=400" onload="tl(this)" onerror="this.remove()">') + '</a>'
+        + '<div class="body"><h3>'+esc(p.n)+'</h3><div class="dom">'+esc(dom(p.u))+'</div><p>'+esc(p.d)+'</p><div class="tags">'+tags+'</div>'
+        + '<a class="visit" href="'+esc(h)+'" target="_blank" rel="noopener">Visit site &rarr;</a></div></article>';
+  });
+  $("cards").innerHTML = out;
+  $("empty").style.display = n ? "none" : "block";
+  $("count").textContent = n + " of " + P.length + " projects";
+}
+
+$("chips").addEventListener("click", function(e){
+  var b = e.target.closest(".chip"); if(!b) return;
+  active = b.getAttribute("data-c"); chips(); render();
+});
+$("q").addEventListener("input", function(e){query = e.target.value; render()});
+
+$("yr").textContent = new Date().getFullYear();
+chips(); render();
+</script>
+</body>
+</html>
