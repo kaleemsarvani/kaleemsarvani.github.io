@@ -173,3 +173,17 @@ p.sub{font-size:17px;max-width:620px}
   section{padding:68px 0}.hero{padding:60px 0 60px}
 }
 @media(max-width:560px){.svc{grid-template-columns:1fr}}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tcard{display:flex;flex-direction:column;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+a.tcard:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,23,42,.1)}
+.tlogo{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.tbadges{display:flex;gap:8px;flex-wrap:wrap}
+.tbadges span{background:var(--accent-soft);color:var(--accent-d);font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px}
+.tnums{display:flex;gap:28px}
+.tnums b{display:block;font-size:30px;letter-spacing:-.02em}
+.tnums div{font-size:13px;color:var(--muted)}
+.tcard p{color:var(--muted);font-size:15px;flex:1}
+.tlink{color:var(--accent-d);font-weight:600;font-size:14px;text-decoration:none}
+@media(max-width:900px){.trust{grid-template-columns:1fr}}
