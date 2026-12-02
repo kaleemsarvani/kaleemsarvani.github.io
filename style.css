@@ -209,3 +209,8 @@ img{height:auto}
 .about-grid{grid-template-columns:1.05fr 1.35fr .9fr}
 .about-photo{max-width:360px}
 .about-photo .cut{width:94%}
+
+/* logo */
+.brand-logo{height:56px;width:auto;display:block}
+.site-footer .brand-logo{height:48px}
+@media(max-width:640px){.brand-logo{height:44px}}
