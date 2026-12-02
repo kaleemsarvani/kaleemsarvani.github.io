@@ -202,3 +202,10 @@ a.platform:hover{border-color:var(--green)}
 .tl-org{color:var(--ink);font-weight:600;margin:2px 0 6px;font-size:15px}
 .tl-item p{font-size:15px}
 @media(max-width:640px){.tl-item{grid-template-columns:1fr;gap:6px;padding:20px}}
+/* fix: keep photos undistorted */
+img{height:auto}
+.about-photo .cut img,.hero-photo .cut img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.about-photo{width:100%}
+.about-grid{grid-template-columns:1.05fr 1.35fr .9fr}
+.about-photo{max-width:360px}
+.about-photo .cut{width:94%}
